@@ -1,26 +1,197 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ──────────────────────────────────────────────────────────
+   Florévia design tokens
+   Ivory paper · blush petals · champagne gold · plum-wine ink · sage
+   ────────────────────────────────────────────────────────── */
+@theme {
+  --color-ivory: #fbf6f0;
+  --color-cream: #f4ebdf;
+  --color-linen: #ede1d1;
+  --color-blush-50: #fcf1f1;
+  --color-blush-100: #f7e1e2;
+  --color-blush-200: #efc9cd;
+  --color-blush-300: #e3a8b1;
+  --color-champagne-100: #f1e6d0;
+  --color-champagne-300: #dcc49a;
+  --color-champagne-500: #b8955c;
+  --color-champagne-700: #8a6c3d;
+  --color-wine-50: #f6eef3;
+  --color-wine-300: #b07a9c;
+  --color-wine-500: #7d2f5f;
+  --color-wine-700: #561846;
+  --color-wine-900: #2e0d26;
+  --color-orchid: #b04a9a;
+  --color-lilac: #f8f0f8;
+  --color-plum: #5b1f6e;
+  --color-plum-soft: #8a4fa0;
+  --color-sage-100: #e6eadf;
+  --color-sage-300: #b7c0a8;
+  --color-sage-500: #7f8c6e;
+  --color-sage-700: #4f5a43;
+  --color-ink: #2a1a24;
+  --color-ink-soft: #5c4a55;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+
+  --ease-bloom: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-silk: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --text-display: clamp(3.1rem, 8.4vw, 8.6rem);
+  --text-display--line-height: 0.92;
+  --text-headline: clamp(2.4rem, 5.2vw, 5rem);
+  --text-headline--line-height: 1;
+  --text-title: clamp(1.8rem, 3.2vw, 3rem);
+  --text-title--line-height: 1.05;
+
+  --animate-petal: petal-fall linear infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-float: float-soft 9s ease-in-out infinite;
+  --animate-spin-slow: spin 40s linear infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(var(--petal-drift, 60px), 108vh, 0) rotate(var(--petal-spin, 320deg));
+    opacity: 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(2deg);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scrollbar-gutter: stable;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background: var(--color-blush-200);
+    color: var(--color-wine-900);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-wine-500);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  /* small all-caps label used above headings */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+  }
+
+  /* subtle paper grain over ivory surfaces */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* arch-shaped image frame, a recurring motif */
+  .arch {
+    border-radius: 999px 999px 1.25rem 1.25rem;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.6s var(--ease-bloom);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+    background-position: 0 100%;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
