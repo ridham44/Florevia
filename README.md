@@ -1,8 +1,24 @@
 # Florévia — Every Celebration in Bloom
 
-Website for **Florévia**, a supplier of premium artificial flowers, wedding garlands, mandap florals and event decoration across India.
+**Live site:** https://florevia-tau.vercel.app/
 
-Built with Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS v4, GSAP + ScrollTrigger, Motion (Framer Motion), Lenis, React Hook Form + Zod, Sonner and Lucide.
+Florévia is a premium, fully responsive website for a brand that supplies **artificial flowers, wedding garlands, mandap florals and event decoration** across India. It turns a catalogue business into an editorial, luxury experience, and turns visitors into quote enquiries over a validated form or WhatsApp.
+
+## What we built
+
+- **Home page told as a story:** a layered hero with drifting petals, masked headline reveals, a pinned horizontal scroll through the collections, a full-screen mandap showcase, editorial arrangement layouts, "why Florévia", an occasions index with hover previews, a gallery collage, testimonials and a bulk-order call to action.
+- **Collections catalogue:** 20 designs across 10 categories (roses, orchids, marigolds, jasmine, garlands, mandap florals and more), category filters synced to the URL, live search, and an **enquiry shortlist** saved in the browser that pre-fills the quote form.
+- **Wedding & event décor:** one editorial chapter per occasion (wedding, mandap, reception, haldi, mehendi, engagement, birthday, corporate) with its own layout, plus a four-step process section.
+- **Gallery:** a filterable masonry gallery with a full-screen lightbox that works with the keyboard and with swipes.
+- **About:** brand story, promises, a fresh-vs-artificial comparison and key numbers.
+- **Get a Quote:** a React Hook Form + Zod form validated on both client and server, a spam honeypot, and an instant WhatsApp fallback with every detail pre-filled.
+- **Built for mobile:** swipeable rows, a full-screen mobile menu, a floating WhatsApp button, and no horizontal overflow on any page.
+- **SEO & performance:** per-page metadata, Open Graph, LocalBusiness JSON-LD, sitemap, robots, optimised responsive images with blur placeholders, static pre-rendering and reduced-motion support.
+- **Brand:** the official Florévia logo, favicons, and a custom ivory, blush, champagne and wine palette with Cormorant and Manrope type.
+
+## Tech stack
+
+Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS v4, GSAP + ScrollTrigger, Motion (Framer Motion), Lenis, React Hook Form + Zod, Next Image, Sonner and Lucide. Deployed on Vercel.
 
 ## Getting started
 
