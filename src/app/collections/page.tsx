@@ -44,11 +44,16 @@ export default function CollectionsPage() {
           </div>
 
           {/* staggered stem strip */}
-          <div className="mt-16 grid grid-cols-5 gap-3 md:gap-5">
+          <div className="no-scrollbar -mx-6 mt-12 flex gap-3 overflow-x-auto px-6 md:mx-0 md:mt-16 md:grid md:grid-cols-5 md:gap-5 md:overflow-visible md:px-0">
             {strip.map((p, i) => (
-              <Reveal key={p.alt} delay={0.5 + i * 0.08} y={60} className={i % 2 ? "mt-10 md:mt-16" : ""}>
+              <Reveal
+                key={p.alt}
+                delay={0.5 + i * 0.08}
+                y={60}
+                className={`w-[38vw] shrink-0 md:w-auto ${i % 2 ? "mt-8 md:mt-16" : ""}`}
+              >
                 <div className="arch relative aspect-[2/3] overflow-hidden">
-                  <Image src={p.src} alt={p.alt} fill sizes="20vw" placeholder="blur" className="object-cover" />
+                  <Image src={p.src} alt={p.alt} fill sizes="(max-width: 768px) 38vw, 20vw" placeholder="blur" className="object-cover" />
                 </div>
               </Reveal>
             ))}

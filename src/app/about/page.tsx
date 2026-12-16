@@ -57,7 +57,7 @@ export default function AboutPage() {
           </div>
           <div className="relative lg:col-span-5">
             <ImageReveal immediate preload delay={0.4} photo={photos.flowerAtelier} sizes="(max-width:1024px) 90vw, 40vw" className="arch aspect-[4/5] w-full" />
-            <Parallax speed={-30} className="absolute -bottom-10 -left-6 w-2/5 md:-left-16">
+            <Parallax speed={-30} className="absolute -bottom-8 left-3 w-2/5 md:-bottom-10 md:-left-16">
               <div className="overflow-hidden rounded-full border-[6px] border-ivory shadow-xl">
                 <div className="relative aspect-square">
                   <Image src={photos.dahliaBlush.src} alt={photos.dahliaBlush.alt} fill sizes="200px" placeholder="blur" className="object-cover" />

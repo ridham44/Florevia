@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { LinkButton } from "@/components/ui/button";
 import { categories, products } from "@/lib/data";
@@ -63,11 +63,23 @@ export function FeaturedCollections() {
 
   return (
     <section ref={section} className="relative overflow-hidden bg-cream lg:h-svh">
+      {/* mobile & tablet: heading sits above the swipe track */}
+      <div className="flex flex-col gap-8 px-6 pt-24 md:px-12 lg:hidden">
+        <SectionHeading
+          eyebrow="Featured collections"
+          title="A garden that never fades."
+          accent={["never", "fades."]}
+          intro="Ten curated collections of artificial florals — from single real-touch stems to full mandap installations, supplied in any quantity."
+        />
+        <p className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-ink-soft">
+          Swipe to explore <ArrowRight className="size-3.5" />
+        </p>
+      </div>
       <div
         ref={track}
-        className="no-scrollbar flex h-full snap-x snap-mandatory items-center gap-5 overflow-x-auto px-6 py-24 md:gap-8 md:px-12 lg:snap-none lg:overflow-visible lg:py-0"
+        className="no-scrollbar flex h-full snap-x snap-mandatory scroll-px-6 items-center gap-4 overflow-x-auto px-6 pb-20 pt-10 md:scroll-px-12 md:gap-8 md:px-12 lg:snap-none lg:overflow-visible lg:py-0"
       >
-        <div className="flex w-[85vw] shrink-0 snap-start flex-col justify-center gap-10 sm:w-[60vw] lg:w-[34vw] lg:pr-10">
+        <div className="hidden w-[34vw] shrink-0 flex-col justify-center gap-10 pr-10 lg:flex">
           <SectionHeading
             eyebrow="Featured collections"
             title="A garden that never fades."
@@ -121,6 +133,11 @@ export function FeaturedCollections() {
           );
         })}
         <div aria-hidden className="w-2 shrink-0 lg:w-[6vw]" />
+      </div>
+      <div className="flex justify-center px-6 pb-24 lg:hidden">
+        <LinkButton href="/collections" variant="outline">
+          View all collections
+        </LinkButton>
       </div>
     </section>
   );

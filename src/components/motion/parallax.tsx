@@ -25,7 +25,8 @@ export function Parallax({
   useEffect(() => {
     const el = ref.current;
     if (!el || prefersReducedMotion()) return;
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 768px)", () => {
       gsap.fromTo(
         el,
         { yPercent: -speed / 2, scale: scale ? 1.12 : 1 },
@@ -37,7 +38,7 @@ export function Parallax({
         },
       );
     });
-    return () => ctx.revert();
+    return () => mm.revert();
   }, [speed, scale]);
 
   return (

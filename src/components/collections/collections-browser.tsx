@@ -48,7 +48,7 @@ export function CollectionsBrowser() {
   return (
     <div className="mx-auto max-w-[1440px] px-6 md:px-12">
       {/* filter bar */}
-      <div className="sticky top-[5.5rem] z-30 -mx-6 mb-12 bg-ivory/90 px-6 py-4 backdrop-blur-xl md:top-24 md:-mx-12 md:px-12">
+      <div className="z-30 -mx-6 mb-10 bg-ivory/90 px-6 py-4 backdrop-blur-xl md:-mx-12 md:px-12 lg:sticky lg:top-24 lg:mb-12">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <LayoutGroup id="collection-filters">
             <div
@@ -121,7 +121,7 @@ export function CollectionsBrowser() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.6, ease: BLOOM }}
-          className="mb-12 flex items-baseline justify-between gap-6 border-b border-wine-900/10 pb-6"
+          className="mb-10 flex items-baseline justify-between gap-6 border-b border-wine-900/10 pb-6 md:mb-12"
         >
           <h2 className="font-serif text-4xl text-wine-900 md:text-5xl">
             {activeCategory ? activeCategory.name : <>All <em className="text-orchid">designs</em></>}
@@ -133,7 +133,7 @@ export function CollectionsBrowser() {
       </AnimatePresence>
 
       {/* grid */}
-      <motion.ul layout className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.ul layout className="grid gap-x-8 gap-y-12 sm:grid-cols-2 md:gap-y-16 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {visible.map((p, i) => (
             <motion.li
